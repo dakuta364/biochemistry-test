@@ -1052,3 +1052,1040 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ─── ERRORS CARD (menu) ─────────────────────────────────── */
+.mode-icon.rose {
+  background: rgba(176, 95, 88, 0.1);
+  color: #b05f58;
+}
+
+/* ─── BTN ERRORS (stats) ─────────────────────────────────── */
+.btn-errors {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(160, 71, 60, 0.25);
+  background: var(--error-soft);
+  color: var(--error-text);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: opacity 0.18s, transform 0.12s;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-errors:active {
+  transform: scale(0.98);
+  opacity: 0.88;
+}
+
+/* ─── BTN PRACTICE ───────────────────────────────────────── */
+.btn-practice {
+  width: 100%;
+  padding: 15px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: #5b7fa6;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: opacity 0.18s, transform 0.12s;
+  margin-top: 16px;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+
+.btn-practice:hover {
+  opacity: 0.9;
+}
+
+.btn-practice:active {
+  transform: scale(0.98);
+  opacity: 0.85;
+}
+
+/* ─── SWIPE STACK ────────────────────────────────────────── */
+.swipe-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.swipe-counter {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+/* Gesture hint — fades out once user has interacted */
+.swipe-gesture-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+  margin-bottom: 12px;
+  flex-shrink: 0;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  animation: hintBounce 1.8s ease-in-out infinite;
+}
+
+.swipe-gesture-hint.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes hintBounce {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* ─── CARD STACK WRAPPER ─────────────────────────────────── */
+/* The wrapper drives layout height via the active card (position: relative).  */
+/* The peek card sits absolutely behind it.                                    */
+.card-stack-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 12px;
+  /* room for peek card peek */
+}
+
+/* ─── SWIPE CARD ─────────────────────────────────────────── */
+.swipe-card {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  position: relative;
+  /* active card — contributes to height */
+  z-index: 20;
+}
+
+/* Peek card behind the active one */
+.swipe-card-peek {
+  position: absolute;
+  bottom: 0;
+  left: 6px;
+  right: 6px;
+  z-index: 10;
+  transform: scaleX(0.96) translateY(10px);
+  transform-origin: bottom center;
+  opacity: 0.45;
+  pointer-events: none;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+/* ─── SWIPE DIRECTION GLOW ───────────────────────────────── */
+/* Radial semicircle glows that appear on the side of the card being swiped   */
+.swipe-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 70%;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.08s linear;
+  border-radius: inherit;
+}
+
+/* Left side — red trash */
+.swipe-glow-left {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: 22px;
+  background: radial-gradient(ellipse 110% 120% at 0% 50%,
+      rgba(195, 58, 48, 0.55) 0%,
+      rgba(195, 58, 48, 0.22) 40%,
+      transparent 70%);
+  color: #c33a30;
+  /* soft blur on the inner edge */
+  -webkit-mask-image: linear-gradient(to right, black 30%, transparent 100%);
+  mask-image: linear-gradient(to right, black 30%, transparent 100%);
+}
+
+/* Right side — blue bookmark */
+.swipe-glow-right {
+  right: 0;
+  left: auto;
+  justify-content: flex-end;
+  padding-right: 22px;
+  background: radial-gradient(ellipse 110% 120% at 100% 50%,
+      rgba(60, 100, 170, 0.55) 0%,
+      rgba(60, 100, 170, 0.22) 40%,
+      transparent 70%);
+  color: #3c64aa;
+  -webkit-mask-image: linear-gradient(to left, black 30%, transparent 100%);
+  mask-image: linear-gradient(to left, black 30%, transparent 100%);
+}
+
+/* ─── MISTAKE CARD BODY ──────────────────────────────────── */
+.mcard-body {
+  padding: 20px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mcard-topic {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.mcard-question {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.6;
+}
+
+.mcard-answer {
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+}
+
+.mcard-answer-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.mcard-answer-text {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.wrong-answer {
+  background: var(--error-soft);
+  border: 1px solid rgba(160, 71, 60, 0.18);
+}
+
+.wrong-answer .mcard-answer-label {
+  color: var(--error-text);
+}
+
+.wrong-answer .mcard-answer-text {
+  color: var(--text-1);
+}
+
+.correct-answer {
+  background: var(--success-soft);
+  border: 1px solid rgba(74, 124, 89, 0.22);
+}
+
+.correct-answer .mcard-answer-label {
+  color: var(--success-text);
+}
+
+.correct-answer .mcard-answer-text {
+  color: var(--text-1);
+}
+
+/* ─── SWIPE DONE SCREEN ──────────────────────────────────── */
+.swipe-done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  animation: fadeUp 0.35s var(--ease) both;
+}
+
+.swipe-done-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 22px;
+  background: var(--success-soft);
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  border: 1px solid rgba(74, 124, 89, 0.2);
+}
+
+.swipe-done-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text-1);
+}
+
+/* ─── ERRORS EMPTY ───────────────────────────────────────── */
+.errors-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.errors-empty-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  background: rgba(175, 140, 80, 0.1);
+  color: #af8c50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+  border: 1px solid rgba(175, 140, 80, 0.2);
+}
+
+.errors-empty-quote {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-1);
+  line-height: 1.65;
+  margin-bottom: 10px;
+  letter-spacing: -0.2px;
+}
+
+.errors-empty-sub {
+  font-size: 14px;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+/* ─── RESPONSIVE (mobile) ────────────────────────────────── */
+@media (max-width: 400px) {
+  .mcard-question {
+    font-size: 14px;
+  }
+
+  .mcard-body {
+    padding: 16px 15px 18px;
+    gap: 12px;
+  }
+
+  .swipe-glow-left {
+    padding-left: 16px;
+  }
+
+  .swipe-glow-right {
+    padding-right: 16px;
+  }
+}
+
+.errors-card {
+  margin-top: 0;
+}
+
+/* ─── BTN ERRORS (stats) ─────────────────────────────────── */
+.btn-errors {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(160, 71, 60, 0.25);
+  background: var(--error-soft);
+  color: var(--error-text);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: opacity 0.18s, transform 0.12s;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-errors .mode-arrow,
+.btn-errors svg:last-child {
+  margin-left: auto;
+}
+
+.btn-errors:active {
+  transform: scale(0.98);
+  opacity: 0.88;
+}
+
+/* ─── BTN PRACTICE ───────────────────────────────────────── */
+.btn-practice {
+  width: 100%;
+  padding: 15px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: #5b7fa6;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: opacity 0.18s, transform 0.12s;
+  margin-top: 16px;
+  box-shadow: var(--shadow);
+}
+
+.btn-practice:hover {
+  opacity: 0.9;
+}
+
+.btn-practice:active {
+  transform: scale(0.98);
+  opacity: 0.85;
+}
+
+/* ─── SWIPE HINTS ROW ────────────────────────────────────── */
+.swipe-hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-bottom: 12px;
+}
+
+.swipe-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.left-legend {
+  background: var(--error-soft);
+  color: var(--error-text);
+  border: 1px solid rgba(160, 71, 60, 0.18);
+}
+
+.right-legend {
+  background: rgba(91, 127, 166, 0.1);
+  color: #5b7fa6;
+  border: 1px solid rgba(91, 127, 166, 0.22);
+}
+
+/* ─── SWIPE STACK ────────────────────────────────────────── */
+.swipe-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 320px;
+}
+
+.swipe-counter {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+  margin-bottom: 16px;
+}
+
+/* Hint overlays — appear as the card is dragged */
+.swipe-hint-left,
+.swipe-hint-right {
+  position: absolute;
+  top: 20px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 10px;
+  pointer-events: none;
+  transition: opacity 0.1s;
+}
+
+.swipe-hint-left {
+  left: 16px;
+  background: var(--error-soft);
+  color: var(--error);
+  border: 1.5px solid rgba(160, 71, 60, 0.3);
+}
+
+.swipe-hint-right {
+  right: 16px;
+  background: rgba(91, 127, 166, 0.12);
+  color: #5b7fa6;
+  border: 1.5px solid rgba(91, 127, 166, 0.3);
+}
+
+/* ─── SWIPE CARD ─────────────────────────────────────────── */
+.swipe-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  will-change: transform;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.swipe-card-peek {
+  z-index: 10;
+  transform: scale(0.96) translateY(8px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ─── MISTAKE CARD BODY ──────────────────────────────────── */
+.mcard-body {
+  padding: 22px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mcard-topic {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.mcard-question {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.6;
+}
+
+.mcard-answer {
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.mcard-answer-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.mcard-answer-text {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.wrong-answer {
+  background: var(--error-soft);
+  border: 1px solid rgba(160, 71, 60, 0.18);
+}
+
+.wrong-answer .mcard-answer-label {
+  color: var(--error-text);
+}
+
+.wrong-answer .mcard-answer-text {
+  color: var(--text-1);
+}
+
+.correct-answer {
+  background: var(--success-soft);
+  border: 1px solid rgba(74, 124, 89, 0.22);
+}
+
+.correct-answer .mcard-answer-label {
+  color: var(--success-text);
+}
+
+.correct-answer .mcard-answer-text {
+  color: var(--text-1);
+}
+
+/* ─── SWIPE BUTTONS (fallback) ───────────────────────────── */
+.swipe-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 270px;
+  /* below cards */
+  position: relative;
+  z-index: 5;
+}
+
+.swipe-btn {
+  flex: 1;
+  padding: 13px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: opacity 0.18s, transform 0.12s;
+  border: 1.5px solid;
+}
+
+.swipe-btn:active {
+  transform: scale(0.96);
+}
+
+.swipe-btn-left {
+  background: var(--error-soft);
+  color: var(--error-text);
+  border-color: rgba(160, 71, 60, 0.25);
+}
+
+.swipe-btn-right {
+  background: rgba(91, 127, 166, 0.1);
+  color: #5b7fa6;
+  border-color: rgba(91, 127, 166, 0.25);
+}
+
+/* ─── SWIPE DONE SCREEN ──────────────────────────────────── */
+.swipe-done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  animation: fadeUp 0.35s var(--ease) both;
+}
+
+.swipe-done-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 22px;
+  background: var(--success-soft);
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  border: 1px solid rgba(74, 124, 89, 0.2);
+}
+
+.swipe-done-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text-1);
+}
+
+/* ─── ERRORS EMPTY ───────────────────────────────────────── */
+.errors-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.errors-empty-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 24px;
+  background: rgba(175, 140, 80, 0.1);
+  color: #af8c50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 26px;
+  border: 1px solid rgba(175, 140, 80, 0.2);
+}
+
+.errors-empty-quote {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.6;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+.errors-empty-sub {
+  font-size: 14px;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SWIPE CARD PORTAL SYSTEM
+   Cards fly out of the screen via React Portal — no clipping.
+   Edge glows are fixed to the viewport edges.
+═══════════════════════════════════════════════════════════ */
+
+/* ─── SCREEN-EDGE GLOWS ──────────────────────────────────── */
+/* Portal-rendered, position:fixed. top/height are set inline  */
+/* to align with the card. z-index above flying card (9998).   */
+.edge-glow {
+  position: fixed;
+  /* top & height set inline from cardRect */
+  width: min(100px, 28vw);
+  z-index: 10000;
+  /* ABOVE flying card (9998) */
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.08s linear;
+  border-radius: 0 50% 50% 0;
+  /* left-side default; overridden for right */
+}
+
+.edge-glow-left {
+  left: 0;
+  border-radius: 0 50% 50% 0;
+  justify-content: flex-start;
+  padding-left: 14px;
+  background: radial-gradient(ellipse 100% 100% at 0% 50%,
+      rgba(195, 55, 45, 0.78) 0%,
+      rgba(195, 55, 45, 0.38) 45%,
+      transparent 80%);
+  color: #fff;
+  -webkit-mask-image: radial-gradient(ellipse 100% 80% at 0% 50%, black 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 100% 80% at 0% 50%, black 30%, transparent 100%);
+
+}
+
+.edge-glow-right {
+  right: 0;
+  left: auto;
+  border-radius: 50% 0 0 50%;
+  justify-content: flex-end;
+  padding-right: 14px;
+  background: radial-gradient(ellipse 100% 100% at 100% 50%,
+      rgba(55, 100, 175, 0.78) 0%,
+      rgba(55, 100, 175, 0.38) 45%,
+      transparent 80%);
+  color: #fff;
+  -webkit-mask-image: radial-gradient(ellipse 100% 80% at 100% 50%, black 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 100% 80% at 100% 50%, black 30%, transparent 100%);
+}
+
+/* ─── SWIPE STACK ────────────────────────────────────────── */
+.swipe-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* NO overflow:hidden — cards must be able to exit the viewport */
+}
+
+.swipe-counter {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+/* ─── GESTURE HINT ───────────────────────────────────────── */
+.swipe-gesture-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+  margin-bottom: 12px;
+  flex-shrink: 0;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  animation: hintBounce 1.8s ease-in-out infinite;
+}
+
+.swipe-gesture-hint.hidden {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+}
+
+@keyframes hintBounce {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* ─── CARD STACK WRAPPER ─────────────────────────────────── */
+.card-stack-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 12px;
+  /* lets peek card's bottom edge show */
+}
+
+/* ─── SWIPE CARD ─────────────────────────────────────────── */
+/* Used for both the in-flow placeholder AND the portaled flying clone */
+.swipe-card {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  position: relative;
+  z-index: 20;
+}
+
+/* The portaled flying clone — rendered in body, free to exit viewport */
+.swipe-card-flying {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  /* position & size set inline via React style */
+}
+
+/* Peek card: absolutely positioned below the active card */
+.swipe-card-peek {
+  position: absolute;
+  bottom: 0;
+  left: 6px;
+  right: 6px;
+  z-index: 10;
+  transform: scaleX(0.96) translateY(10px);
+  transform-origin: bottom center;
+  opacity: 0.42;
+  pointer-events: none;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+/* ─── MISTAKE CARD BODY ──────────────────────────────────── */
+.mcard-body {
+  padding: 20px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mcard-topic {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.mcard-question {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.6;
+}
+
+.mcard-answer {
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+}
+
+.mcard-answer-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.mcard-answer-text {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.wrong-answer {
+  background: var(--error-soft);
+  border: 1px solid rgba(160, 71, 60, 0.18);
+}
+
+.wrong-answer .mcard-answer-label {
+  color: var(--error-text);
+}
+
+.wrong-answer .mcard-answer-text {
+  color: var(--text-1);
+}
+
+.correct-answer {
+  background: var(--success-soft);
+  border: 1px solid rgba(74, 124, 89, 0.22);
+}
+
+.correct-answer .mcard-answer-label {
+  color: var(--success-text);
+}
+
+.correct-answer .mcard-answer-text {
+  color: var(--text-1);
+}
+
+/* ─── SWIPE DONE ─────────────────────────────────────────── */
+.swipe-done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  animation: fadeUp 0.35s var(--ease) both;
+}
+
+.swipe-done-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 22px;
+  background: var(--success-soft);
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  border: 1px solid rgba(74, 124, 89, 0.2);
+}
+
+.swipe-done-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text-1);
+}
+
+/* ─── ERRORS EMPTY ───────────────────────────────────────── */
+.errors-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.errors-empty-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  background: rgba(175, 140, 80, 0.1);
+  color: #af8c50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+  border: 1px solid rgba(175, 140, 80, 0.2);
+}
+
+.errors-empty-quote {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-1);
+  line-height: 1.65;
+  margin-bottom: 10px;
+  letter-spacing: -0.2px;
+}
+
+.errors-empty-sub {
+  font-size: 14px;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+/* ─── MOBILE ─────────────────────────────────────────────── */
+@media (max-width: 400px) {
+  .mcard-question {
+    font-size: 14px;
+  }
+
+  .mcard-body {
+    padding: 16px 14px 18px;
+    gap: 12px;
+  }
+
+  .edge-glow {
+    width: 50vw;
+  }
+
+  .edge-glow-left {
+    padding-left: 16px;
+  }
+
+  .edge-glow-right {
+    padding-right: 16px;
+  }
+}
