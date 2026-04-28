@@ -1,16 +1,51 @@
-# React + Vite
+# BioChem Quiz — Система тестирования по Биохимии
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Современное веб-приложение для подготовки студентов медицинских вузов к экзаменам по биохимии. Проект ориентирован на эффективное запоминание материала через различные режимы тренировки и глубокую работу над ошибками.
 
-Currently, two official plugins are available:
+## 🚀 Основные возможности
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Три режима обучения**:
+  - **По темам**: Структурированное изучение конкретных разделов биохимии.
+  - **Бесконечный**: Случайная выборка из всей базы вопросов для комплексной проверки.
+  - **На время**: Симуляция экзамена с ограничением по времени и отложенным показом правильных ответов.
+- **Интеллектуальная работа над ошибками**:
+  - Система "Мои ошибки" для сохранения сложных вопросов.
+  - Уникальный интерфейс **Swipe Cards** (свайп-карточки) для разбора ошибок: свайп вправо — сохранить в список на повторение, свайп влево — удалить.
+- **Глубокая аналитика**: Визуализация результатов с помощью круговых диаграмм, расчет точности и детальная статистика по каждой попытке.
+- **Адаптивность и UI/UX**:
+  - Полная поддержка темной и светлой темы.
+  - Продвинутая анимация жестов (свайпы) с использованием React Portals.
+  - Адаптивный дизайн для комфортной работы на смартфонах и ПК.
+- **Сохранение прогресса**: Автоматическое сохранение незавершенных сессий и списка ошибок в LocalStorage.
 
-## React Compiler
+## 🛠 Технический стек
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend**: React 19 (Hooks, Context, Portals)
+- **Сборка**: Vite
+- **Стилизация**: Vanilla CSS (CSS Variables для темизации)
+- **Иконки**: Lucide React
+- **Данные**: JSON-база вопросов
 
-## Expanding the ESLint configuration
+## 🏗 Технические особенности реализации
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1.  **Swipe Engine (React Portals)**: Для реализации плавного "вылета" карточек за пределы экрана при свайпе используется `createPortal`. Это позволяет избежать проблем с `overflow: hidden` у родительских контейнеров и обеспечивает высокую производительность анимаций.
+2.  **State Management**: Логика приложения построена на композиции хуков (`useState`, `useEffect`, `useMemo`), что обеспечивает чистоту кода и легкое масштабирование. Состояние игры полностью синхронизируется с `localStorage` для восстановления сессий.
+3.  **Архитектура данных**: База вопросов вынесена в отдельный структурированный JSON, что позволяет легко обновлять контент без вмешательства в программную логику.
+
+## 📦 Установка и запуск
+
+1. Клонируйте репозиторий:
+   ```bash
+   git clone [url-репозитория]
+   ```
+2. Установите зависимости:
+   ```bash
+   npm install
+   ```
+3. Запустите проект в режиме разработки:
+   ```bash
+   npm run dev
+   ```
+
+---
+*Проект разработан как эффективный инструмент для закрепления знаний в сжатые сроки.*
