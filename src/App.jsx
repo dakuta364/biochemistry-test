@@ -5,7 +5,7 @@ import {
   CheckCircle2, XCircle, Home, PlayCircle, Search,
   BarChart2, RotateCcw, Zap, Sun, Moon,
   BookOpen, Target, Trash2, Bookmark, AlertTriangle,
-  Trophy, ArrowLeftRight
+  Trophy, ArrowLeftRight, Layers
 } from 'lucide-react';
 import questionsDataRaw from './data/questions.json';
 import './index.css';
@@ -292,6 +292,8 @@ export default function App() {
   const [gameState, setGameState] = useState(null);
   const [selectedOpt, setSelectedOpt] = useState(null);
   const [topicSearch, setTopicSearch] = useState('');
+  const [multiSelectMode, setMultiSelectMode] = useState(false);
+  const [selectedTopics, setSelectedTopics] = useState(new Set());
   const timerRef = useRef(null);
 
   /* ── Restore session ── */
@@ -433,7 +435,8 @@ export default function App() {
             <strong>Незавершённая сессия</strong>
             <span>
               {gameState.mode === 'TOPIC' ? 'По теме'
-                : gameState.mode === 'ENDLESS' ? 'Бесконечный' : 'На время'}
+                : gameState.mode === 'COMBINED' ? 'Сборный тест'
+                  : gameState.mode === 'ENDLESS' ? 'Бесконечный' : 'На время'}
               &nbsp;·&nbsp;{gameState.currentIndex}&nbsp;/&nbsp;{gameState.questions.length}
             </span>
           </div>
@@ -447,7 +450,7 @@ export default function App() {
           <div className="mode-icon"><BookOpen size={20} /></div>
           <div className="mode-body">
             <div className="mode-title">По темам</div>
-            <div className="mode-desc">Выберите конкретную тему. Ответ показывается сразу.</div>
+            <div className="mode-desc">Один или несколько разделов. Ответ показывается сразу.</div>
           </div>
           <ChevronRight size={17} className="mode-arrow" />
         </button>
@@ -519,11 +522,25 @@ export default function App() {
      TOPICS
   ══════════════════════════════════════════════════════ */
   if (view === 'TOPICS') return (
-    <div className="screen">
+    <div className={`screen ${multiSelectMode ? 'pb-bottom' : ''}`}>
       <ThemeBtn />
       <div className="screen-header">
-        <button className="icon-btn" onClick={() => setView('MENU')}><ChevronLeft size={18} /></button>
-        <span className="screen-title">Темы</span>
+        <button className="icon-btn" onClick={() => {
+          if (multiSelectMode) {
+            setMultiSelectMode(false);
+            setSelectedTopics(new Set());
+          } else {
+            setView('MENU');
+          }
+        }}>
+          <ChevronLeft size={18} />
+        </button>
+        <span className="screen-title">{multiSelectMode ? 'Выбор тем' : 'Темы'}</span>
+        {!multiSelectMode && (
+          <button className="icon-btn" style={{ marginLeft: 'auto' }} onClick={() => setMultiSelectMode(true)} title="Выбрать несколько тем">
+            <Layers size={18} />
+          </button>
+        )}
       </div>
       <div className="search-wrap">
         <Search size={16} />
@@ -531,16 +548,47 @@ export default function App() {
           value={topicSearch} onChange={e => setTopicSearch(e.target.value)} />
       </div>
       <div className="topic-scroll">
-        {filteredTopics.map((t, i) => (
-          <div key={t} className="topic-item" onClick={() => startGame('TOPIC', t)}>
-            <div className="topic-num">{i + 1}</div>
-            <div className="topic-name">{t}</div>
-            <span className="topic-count">{topicMap[t]} воп.</span>
-            <ChevronRight size={15} className="topic-chevron" />
-          </div>
-        ))}
+        {filteredTopics.map((t, i) => {
+          const isSelected = selectedTopics.has(t);
+          return (
+            <div key={t} className={`topic-item ${multiSelectMode && isSelected ? 'selected' : ''}`} onClick={() => {
+              if (multiSelectMode) {
+                const next = new Set(selectedTopics);
+                if (next.has(t)) next.delete(t);
+                else next.add(t);
+                setSelectedTopics(next);
+              } else {
+                startGame('TOPIC', t);
+              }
+            }}>
+              {multiSelectMode && (
+                <div className="topic-checkbox" style={{ marginRight: 12 }}>
+                  {isSelected ? <CheckCircle2 size={20} color="var(--primary)" /> : <div className="checkbox-empty" />}
+                </div>
+              )}
+              {!multiSelectMode && <div className="topic-num">{i + 1}</div>}
+              <div className="topic-name">{t}</div>
+              <span className="topic-count">{topicMap[t]} воп.</span>
+              {!multiSelectMode && <ChevronRight size={15} className="topic-chevron" />}
+            </div>
+          );
+        })}
         {filteredTopics.length === 0 && <div className="empty">Ничего не найдено</div>}
       </div>
+
+      {multiSelectMode && selectedTopics.size > 0 && (
+        <div className="floating-bottom-bar">
+          <button className="btn-primary" onClick={() => {
+            const combinedQuestions = allQuestions.filter(q => selectedTopics.has(q.topic));
+            startGame('COMBINED', 'Сборный тест', null, combinedQuestions);
+            setMultiSelectMode(false);
+            setSelectedTopics(new Set());
+          }}>
+            <PlayCircle size={17} />
+            Начать ({selectedTopics.size})
+          </button>
+        </div>
+      )}
     </div>
   );
 
@@ -622,9 +670,11 @@ export default function App() {
     const mistakes = gameState?.mistakes || [];
     const headline = pct >= 80 ? 'Отлично' : pct >= 60 ? 'Хорошо' : 'Продолжай учиться';
     const ModeIcon = gameState?.mode === 'TOPIC' ? BookOpen
-      : gameState?.mode === 'ENDLESS' ? Shuffle : Clock;
+      : gameState?.mode === 'COMBINED' ? Layers
+        : gameState?.mode === 'ENDLESS' ? Shuffle : Clock;
     const modeLabel = gameState?.mode === 'TOPIC' ? 'По теме'
-      : gameState?.mode === 'ENDLESS' ? 'Бесконечный' : 'На время';
+      : gameState?.mode === 'COMBINED' ? 'Сборный тест'
+        : gameState?.mode === 'ENDLESS' ? 'Бесконечный' : 'На время';
 
     return (
       <div className="screen">

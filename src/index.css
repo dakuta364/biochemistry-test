@@ -2089,3 +2089,49 @@ body {
     padding-right: 16px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   MULTI-SELECT TOPICS (COMBINED MODE)
+═══════════════════════════════════════════════════════════ */
+
+/* Make room for the floating bar so the last item isn't covered */
+.screen.pb-bottom {
+  padding-bottom: 90px;
+}
+
+.topic-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.checkbox-empty {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  transition: border-color var(--ease), background var(--ease);
+}
+
+.topic-item.selected {
+  background: var(--primary-soft);
+  border-color: rgba(60, 100, 170, 0.2);
+}
+
+.topic-item.selected .checkbox-empty {
+  border-color: var(--primary);
+}
+
+.floating-bottom-bar {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom, 20px));
+  left: 20px;
+  right: 20px;
+  z-index: 100;
+  animation: fadeUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.floating-bottom-bar .btn-primary {
+  box-shadow: 0 4px 20px rgba(60, 100, 170, 0.25);
+}
